@@ -1,0 +1,42 @@
+# Builds the Windows release from this repository on every v* tag (and on
+# demand), so release binaries come from checked-in code only. Code signing
+# will be added as a step between Package and Upload.
+name: Release build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mingw-w64
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup target add x86_64-pc-windows-gnu
+      - name: Test
+        run: cargo test --locked
+      - name: Build
+        run: cargo win --locked
+      - name: Package
+        run: |
+          mkdir -p dist/pkg
+          cp target/x86_64-pc-windows-gnu/release/runadmingate.exe \
+             target/x86_64-pc-windows-gnu/release/runadmingate-manager.exe LICENSE dist/pkg/
+          (cd dist/pkg && zip -X ../RunAdminGate-x64.zip runadmingate.exe runadmingate-manager.exe LICENSE)
+          (cd dist && sha256sum RunAdminGate-x64.zip > SHA256SUMS.txt)
+          (cd dist/pkg && sha256sum runadmingate.exe runadmingate-manager.exe >> ../SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RunAdminGate-x64
+          path: |
+            dist/RunAdminGate-x64.zip
+            dist/SHA256SUMS.txt

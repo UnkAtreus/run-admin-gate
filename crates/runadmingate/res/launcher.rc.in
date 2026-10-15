@@ -1,11 +1,12 @@
+// Template: build.rs fills in @VERSION@ from Cargo.toml and @RES@.
 #include <windows.h>
 
-1 ICON "app.ico"
-1 24 "launcher.manifest"
+1 ICON "@RES@/app.ico"
+1 24 "@RES@/launcher.manifest"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     0,1,0,0
-PRODUCTVERSION  0,1,0,0
+FILEVERSION     @VERSION_COMMAS@
+PRODUCTVERSION  @VERSION_COMMAS@
 FILEOS          VOS_NT_WINDOWS32
 FILETYPE        VFT_APP
 BEGIN
@@ -14,11 +15,11 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "FileDescription", "RunAdminGate service and launcher"
-            VALUE "FileVersion", "0.1.0"
+            VALUE "FileVersion", "@VERSION@"
             VALUE "InternalName", "runadmingate"
             VALUE "OriginalFilename", "runadmingate.exe"
             VALUE "ProductName", "RunAdminGate"
-            VALUE "ProductVersion", "0.1.0"
+            VALUE "ProductVersion", "@VERSION@"
         END
     END
     BLOCK "VarFileInfo"
