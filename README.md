@@ -10,9 +10,6 @@ standard user can then start exactly those programs with administrator or
 SYSTEM rights. The user never learns an admin password and never becomes a
 permanent local administrator.
 
-> **Status: early development.** Tested on Windows Server 2019 (build 17763)
-> with local accounts. Don't deploy it in production yet.
-
 ![RunAdminGate manager](screenshots/manager.png)
 
 ## Features
